@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 class GerenciadorTarefasTest {
     private GerenciadorTarefas gerenciador;
 
@@ -46,6 +48,32 @@ class GerenciadorTarefasTest {
         assertThrows(java.util.NoSuchElementException.class,
                 () -> gerenciador.buscarPorId(99));
     }
+
+    @Test
+    void deveBuscarTarefaPorId() {
+    Tarefa tarefa = gerenciador.criarTarefa(
+            "Fazer trabalho",
+            "Finalizar atividade de DevOps",
+            Prioridade.ALTA
+    );
+
+    Tarefa encontrada = gerenciador.buscarPorId(tarefa.getId());
+
+    assertEquals(tarefa.getId(), encontrada.getId());
+    assertEquals("Fazer trabalho", encontrada.getTitulo());
+}
+
+   @Test
+   void deveListarTodasAsTarefasCadastradas() {
+       gerenciador.criarTarefa("Tarefa 1", "Descrição 1", Prioridade.BAIXA);
+       gerenciador.criarTarefa("Tarefa 2", "Descrição 2", Prioridade.MEDIA);
+
+       List<Tarefa> tarefas = gerenciador.listarTarefas();
+
+       assertEquals(2, tarefas.size());
+       assertEquals("Tarefa 1", tarefas.get(0).getTitulo());
+       assertEquals("Tarefa 2", tarefas.get(1).getTitulo());
+}
 
     @Test
     void deveContarTarefasPorStatus() {
