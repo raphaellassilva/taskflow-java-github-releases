@@ -115,18 +115,25 @@ Os status disponíveis são:
 
 O projeto utiliza JUnit 5 para verificar o funcionamento das principais funcionalidades.
 
-Os testes automatizados contemplam:
+Os seis testes automatizados contemplam:
 
 - Criação de tarefa com status inicial pendente.
 - Validação de título vazio.
 - Alteração do status de uma tarefa.
 - Tratamento de ID inexistente.
 - Contagem de tarefas por status.
+- Impedimento de alteração direta da lista de tarefas.
 
 Para executar os testes separadamente:
 
 ```bash
 mvn test
+```
+
+Para executar a compilação e todos os testes:
+
+```bash
+mvn clean verify
 ```
 
 ## Integração contínua e entrega contínua (CI/CD)
